@@ -66,6 +66,28 @@ fun main(args: Array<String>) {
 }
 ```
 
+## Choosing the LionWeb version
+
+`lwLanguage` creates a language for `LionWebVersion.currentVersion` (2024.1) unless you pass the `lionWebVersion` parameter. Elements created with `createConcept`, `createProperty`, `createContainment` and the other helpers take the version of the language or classifier they are created in. When you refer to builtins, ask for the ones of the same version:
+
+```kotlin
+import io.lionweb.LionWebVersion
+import io.lionweb.language.LionCoreBuiltins
+import io.lionweb.kotlin.createConcept
+import io.lionweb.kotlin.createProperty
+import io.lionweb.kotlin.lwLanguage
+
+val lwVersion = LionWebVersion.v2023_1
+val libraryLanguage =
+    lwLanguage("Library", lionWebVersion = lwVersion).apply {
+        val book = createConcept("Book")
+        book.addImplementedInterface(LionCoreBuiltins.getINamed(lwVersion))
+        book.createProperty("pages", LionCoreBuiltins.getInteger(lwVersion))
+    }
+```
+
+See [LionWeb Version and Builtins](/Guides-JVM/Guides-Java/lionweb-version-and-builtins) for what the version affects, which builtins exist in each version, and what happens when versions are mixed.
+
 ## Deriving Languages from Node subclasses
 
 In LionWeb Kotlin, you can also create Node subclasses and then derive a language from their structure, without having to write it manually. For this, look into the next section.
